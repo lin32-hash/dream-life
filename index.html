@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>你的理想生活幻想值是多少？</title>
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+    <style>
+        /* 基础样式 */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+            background: linear-gradient(135deg, #fff9e6 0%, #fff5e6 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 400px;
+            width: 100%;
+            margin: 0 auto;
+            overflow: hidden;
+        }
+        
+        .page {
+            display: none;
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            animation: fadeIn 0.5s ease;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .active {
+            display: block;
+        }
+        
+        /* 封面页样式 */
+        .cover {
+            text-align: center;
+        }
+        
+        h1 {
+            color: #ff9800;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #888;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+        
+        .hook-text {
+            background: #fff9f0;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 4px solid #ff9800;
+            text-align: left;
+        }
+        
+        .btn {
+            background: linear-gradient(45deg, #ff9800, #ffb74d);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 10px 0;
+            transition: all 0.3s ease;
+            display: inline-block;
+            width: 100%;
+            max-width: 300px;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 10px rgba(255, 152, 0, 0.3);
+        }
+        
+        .btn:disabled {
+            background: #cccccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(45deg, #6c757d, #8e9ba7);
+        }
+        
+        .btn-free {
+            background: linear-gradient(45deg, #4caf50, #66bb6a);
+        }
+        
+        .btn-main-premium {
+            background: linear-gradient(45deg, #ff9800, #ffb74d);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 10px 0;
+            transition: all 0.3s ease;
+            display: inline-block;
+            width: 100%;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(255, 152, 0, 0.3);
+        }
+        
+        .btn-main-premium:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 152, 0, 0.4);
+        }
+        
+        .premium-subtitle {
+            font-size: 12px;
+            color: rgba(255,255,255,0.9);
+            margin-top: 5px;
+            display: block;
+            font-weight: normal;
+        }
+        
+        .btn-payment {
+            background: linear-gradient(45deg, #07c160, #09b05a);
+            width: 100%;
+            margin: 10px 0;
+        }
+        
+        .btn-payment.alipay {
+            background: linear-gradient(45deg, #1677ff, #1e6de3);
+        }
+        
+        .bottom-text {
+            margin-top: 30px;
+            font-size: 14px;
+            color: #666;
+        }
+        
+        /* 题目页样式 */
+        .question {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        
+        .options {
+            margin-bottom: 20px;
+        }
+        
+        .option {
+            background: #f8f9fa;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 10px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .option:hover {
+            border-color: #ff9800;
+            transform: translateX(5px);
+        }
+        
+        .option.selected {
+            border-color: #ff9800;
+            background: #fff9f0;
+        }
+        
+        .option-text {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .option-desc {
+            font-size: 14px;
+            color: #666;
+            font-style: italic;
+        }
+        
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+        
+        /* 支付页样式 */
+        .payment-section {
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        .payment-options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .payment-option {
+            text-align: center;
+            display: none;
+        }
+        
+        .payment-option.active {
+            display: block;
+        }
+        
+        .payment-platform {
+            font-weight: bold;
+            margin: 5px 0;
+            color: #ff9800;
+        }
+        
+        .recommend-text {
+            font-size: 12px;
+            color: #888;
+            margin-bottom: 5px;
+        }
+        
+        .payment-amount {
+            font-size: 18px;
+            font-weight: bold;
+            color: #ff9800;
+            margin: 10px 0;
+        }
+        
+        .payment-instruction {
+            text-align: center;
+            margin: 20px 0;
+            font-size: 16px;
+            color: #666;
+        }
+        
+        .qr-code {
+            width: 200px;
+            height: 200px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: white;
+            position: relative;
+        }
+        
+        .qr-code img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            -webkit-touch-callout: default;
+            -webkit-user-select: auto;
+            -khtml-user-select: auto;
+            -moz-user-select: auto;
+            -ms-user-select: auto;
+            user-select: auto;
+        }
+        
+        .scan-hint {
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+        }
+        
+        .save-qr-hint {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 5px;
+            font-size: 12px;
+            border-radius: 0 0 10px 10px;
+            display: none;
+        }
+        
+        .qr-code:hover .save-qr-hint {
+            display: block;
+        }
+        
+        /* 结果页样式 */
+        .result-section {
+            margin-bottom: 20px;
+        }
+        
+        .score-display {
+            text-align: center;
+            margin: 20px 0;
+            padding: 15px;
+            background: linear-gradient(135deg, #fff9e6, #fff5e6);
+            border-radius: 15px;
+        }
+        
+        .score-value {
+            font-size: 32px;
+            font-weight: bold;
+            color: #ff9800;
+            margin: 10px 0;
+        }
+        
+        .user-choices {
+            background: #fff9f0;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            border-left: 4px solid #ff9800;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+        
+        .user-choices h3 {
+            color: #ff9800;
+            margin-bottom: 15px;
+            text-align: center;
+            font-size: 18px;
+        }
+        
+        .choice-item {
+            margin: 15px 0;
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+            border-left: 4px solid #ffcc80;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .choice-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 10px rgba(0,0,0,0.08);
+        }
+        
+        .choice-question {
+            font-weight: bold;
+            color: #ff9800;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        
+        .choice-answer {
+            color: #333;
+            margin-bottom: 5px;
+            font-size: 15px;
+        }
+        
+        .choice-desc {
+            font-size: 13px;
+            color: #666;
+            font-style: italic;
+            margin-top: 5px;
+        }
+        
+        .next-episode {
+            background: #f0f8ff;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            text-align: center;
+        }
+        
+        .home-animation {
+            display: inline-block;
+            animation: heartbeat 1.5s ease infinite;
+            color: #ff9800;
+        }
+        
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        /* 进度指示器 */
+        .progress-bar {
+            height: 5px;
+            background: #f0f0f0;
+            border-radius: 5px;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(to right, #ff9800, #ffb74d);
+            border-radius: 5px;
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        
+        .action-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin: 20px 0;
+        }
+        
+        /* 保存结果卡片样式 */
+        .save-result-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            min-height: 667px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        
+        .save-result-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: linear-gradient(90deg, #ffb74d, #ffcc80, #ffe0b2);
+        }
+        
+        .save-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .save-title {
+            color: #ff9800;
+            font-size: 24px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .save-subtitle {
+            color: #888;
+            font-size: 14px;
+            margin-bottom: 20px;
+
+        }
+        
+        .save-score-section {
+            text-align: center;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px dashed #e0e0e0;
+        }
+        
+        .save-score {
+            font-size: 80px;
+            font-weight: 800;
+            color: #ffb74d;
+            margin-bottom: 5px;
+            text-shadow: 0 2px 5px rgba(255, 183, 77, 0.2);
+        }
+        
+        .save-score-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+        
+        .save-score-description {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.5;
+        }
+        
+        .save-choices-section {
+            margin-bottom: 25px;
+        }
+        
+        .save-section-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 15px;
+            padding-left: 10px;
+            border-left: 4px solid #ffcc80;
+        }
+        
+        .save-choice-item {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            border-left: 4px solid #ffe0b2;
+        }
+        
+        .save-choice-question {
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+        
+        .save-choice-answer {
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 5px;
+            padding-left: 10px;
+            position: relative;
+        }
+        
+        .save-choice-answer::before {
+            content: "•";
+            color: #ffb74d;
+            position: absolute;
+            left: 0;
+        }
+        
+        .save-choice-desc {
+            font-size: 12px;
+            color: #888;
+            font-style: italic;
+            margin-top: 5px;
+            padding-left: 10px;
+        }
+        
+        .save-divider {
+            height: 1px;
+            background: #e0e0e0;
+            margin: 25px 0;
+        }
+        
+        .save-footer-section {
+            text-align: center;
+        }
+        
+        .save-footer-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+        
+        .save-footer-subtitle {
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .save-watermark {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 12px;
+            color: #999;
+        }
+        
+        /* 隐藏的保存卡片容器 */
+        #hiddenCardContainer {
+            position: fixed;
+            left: -9999px;
+            top: -9999px;
+            width: 375px; /* 手机屏幕宽度 */
+            height: auto;
+            padding: 20px;
+            background: transparent;
+            z-index: -1;
+        }
+        
+        /* 移动端适配 */
+        @media (max-width: 480px) {
+            .qr-code {
+                width: 180px;
+                height: 180px;
+            }
+            
+            #hiddenCardContainer {
+                width: 350px;
+            }
+        }
+        
+        @media (max-width: 360px) {
+            #hiddenCardContainer {
+                width: 320px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 页面1：封面页 -->
+        <div class="page active" id="page1">
+            <div class="cover">
+                <h1>你的理想生活幻想值是多少？</h1>
+                <div class="subtitle">6期心动档案 · 为渴望被爱的你定制</div>
+                
+                <div class="hook-text">
+                    <strong>最好的爱情，是有人和你想要同样的清晨与夜晚。</strong><br><br>
+                    你幻想中的TA——<br>
+                    <strong>描绘的家有你最爱的阳台，养着你一直想养的猫，还有我们一起做饭的烟火气。</strong>
+                </div>
+                
+                <button class="btn" onclick="nextPage()">开始解锁 · 遇见共享未来的TA</button>
+                
+                <div class="bottom-text">
+                    <span class="home-animation">🏡</span> <strong>这是一场专属于你的生活预演</strong><br>
+                    💬 超过 <strong>22,000+</strong> 人已确认：<br>
+                    <strong>"有人和我想要同样的生活，太难得了。"</strong>
+                </div>
+            </div>
+        </div>
+
+        <!-- 题目页面 -->
+        <div class="page" id="page2">
+            <div class="progress-bar">
+                <div class="progress" id="progress2"></div>
+            </div>
+            <div class="question">你幻想中的TA，描述的最理想周末是？</div>
+            
+            <div class="options">
+                <div class="option" onclick="selectOption(this, 1)" data-score="82">
+                    <div class="option-text">"一起赖床到中午，点外卖看老电影"</div>
+                    <div class="option-desc">（TA说："周末的床是世界上最安全的地方，尤其和你一起"）</div>
+                </div>
+                <div class="option" onclick="selectOption(this, 1)" data-score="88">
+                    <div class="option-text">"清早去菜市场，回家一起做饭，锅铲当话筒唱歌"</div>
+                    <div class="option-desc">（TA总把最难煮的菜留给自己，只为看你尝到美味时眼睛发亮）</div>
+                </div>
+                <div class="option" onclick="selectOption(this, 1)" data-score="85">
+                    <div class="option-text">"各自忙工作，晚上分享今天最开心的3件小事"</div>
+                    <div class="option-desc">（TA的手机备忘录里，记满了想和你分享的生活碎片）</div>
+                </div>
+                <div class="option" onclick="selectOption(this, 1)" data-score="90">
+                    <div class="option-text">"他做饭你洗碗，饭后散步数星星"</div>
+                    <div class="option-desc">（TA记住你最爱的路线，每次转弯都自然地牵起你的手）</div>
+                </div>
+            </div>
+            
+            <div class="nav-buttons">
+                <button class="btn" onclick="prevPage()" disabled>上一题</button>
+                <button class="btn" onclick="nextPage()" disabled id="nextBtn2">下一题</button>
+            </div>
+        </div>
+
+        <div class="page" id="page3">
+            <div class="progress-bar">
+                <div class="progress" id="progress3"></div>
+            </div>
+            <div class="question">你幻想中的TA，对未来家的描述是？</div>
+            
+            <div class="options">
+                <div class="option" onclick="selectOption(this, 2)" data-score="87">
+                    <div class="option-text">"要有大阳台，种满你爱的花，养一只懒猫"</div>
+                    <div class="option-desc">（TA说："猫要叫'周末'，因为和你在一起的时光都像周末一样美好"）</div>
+                </div>
+                <div class="option" onclick="selectOption(this, 2)" data-score="92">
+                    <div class="option-text">"厨房要够大，这样我做饭时你能抱着我"</div>
+                    <div class="option-desc">（背后拥抱时，TA的心跳声是你听过最安心的背景音乐）</div>
+                </div>
+                <div class="option" onclick="selectOption(this, 2)" data-score="84">
+                    <div class="option-text">"客厅不放电视，只放一张大沙发和一整面书墙"</div>
+                    <div class="option-desc">（TA说："我想听你读每本书的第一章，看你眼睛里闪烁的光"）</div>
+                </div>
+                <div class="option" onclick="selectOption(this, 2)" data-score="89">
+                    <div class="option-text">"卧室要有落地窗，每天醒来第一眼就是阳光和你"</div>
+                    <div class="option-desc">（TA说："早晨的阳光和你一样，都是我最期待的光"）</div>
+                </div>
+            </div>
+            
+            <div class="nav-buttons">
+                <button class="btn" onclick="prevPage()">上一题</button>
+                <button class="btn" onclick="nextPage()" disabled id="nextBtn3">下一题</button>
+            </div>
+        </div>
+
+        <div class="page" id="page4">
+            <div class="progress-bar">
+                <div class="progress" id="progress4"></div>
+            </div>
+            <div class="question">你幻想中的TA，和你一起做饭时，会？</div>
+            
+            <div class="options">
+                <div class="option" onclick="selectOption(this, 3)" data-score="86">
+                    <div class="option-text">偷偷尝你做的菜，然后说"这是我吃过最美味的"</div>
+                    <div class="option-desc">（TA说："不是菜好吃，是和你一起做的时光让一切有了味道"）</div>
+                </div>
+                <div class="option" onclick="selectOption(this, 3)" data-score="83">
+                    <div class="option-text">把最简单的煎蛋做成心形，虽然有点焦</div>
+                    <div class="option-desc">（TA认真地摆盘，像在完成一件艺术品，即使失败也笑着说"下次会更好"）</div>
+                </div>
+                <div class="option" onclick="selectOption(this, 3)" data-score="90">
+                    <div class="option-text">洗碗时哼歌，水花溅到你身上，笑着说"对不起"</div>
+                    <div class="option-desc">（那一刻，平凡的厨房变成了你们的小舞台，连水花都是爱的音符）</div>
+                </div>
+                <div class="option" onclick="selectOption(this, 3)" data-score="88">
+                    <div class="option-text">记住你每道菜的口味，默默调整到你最爱的味道</div>
+                    <div class="option-desc">（TA说："我记住的不是你的口味，是你尝到喜欢食物时，嘴角上扬的弧度"）</div>
+                </div>
+            </div>
+            
+            <div class="nav-buttons">
+                <button class="btn" onclick="prevPage()">上一题</button>
+                <button class="btn" onclick="nextPage()" disabled id="nextBtn4">下一题</button>
+            </div>
+        </div>
+
+        <div class="page" id="page5">
+            <div class="progress-bar">
+                <div class="progress" id="progress5"></div>
+            </div>
+            <div class="question">你幻想中的TA，最让你心动的生活细节是？</div>
+            
+            <div class="options">
+                <div class="option" onclick="selectOption(this, 4)" data-score="85">
+                    <div class="option-text">记得把马桶垫放下，因为你说过怕冰</div>
+                    <div class="option-desc">（TA说："你的小习惯，在我心里都是重要的事"）</div>
+                </div>
+                <div class="option" onclick="selectOption(this, 4)" data-score="82">
+                    <div class="option-text">收完快递会把盒子压扁，像你一样省空间</div>
+                    <div class="option-desc">（TA笑着问："是不是因为这样，你的心也总给重要的人留位置？"）</div>
+                </div>
+                <div class="option" onclick="selectOption(this, 4)" data-score="91">
+                    <div class="option-text">睡前会问"明天想吃什么"，然后设闹钟早起做</div>
+                    <div class="option-desc">（清晨厨房的灯光，是TA爱你的无声告白）</div>
+                </div>
+                <div class="option" onclick="selectOption(this, 4)" data-score="87">
+                    <div class="option-text">你手机没电时，永远有一个充满电的充电宝</div>
+                    <div class="option-desc">（TA说："我不怕你离开，怕你离开时联系不到我"）</div>
+                </div>
+            </div>
+            
+            <div class="nav-buttons">
+                <button class="btn" onclick="prevPage()">上一题</button>
+                <button class="btn" onclick="nextPage()" disabled id="nextBtn5">下一题</button>
+            </div>
+        </div>
+
+        <div class="page" id="page6">
+            <div class="progress-bar">
+                <div class="progress" id="progress6"></div>
+            </div>
+            <div class="question">你幻想中的TA，关于未来的承诺是？</div>
+            
+            <div class="options">
+                <div class="option" onclick="selectOption(this, 5)" data-score="89">
+                    <div class="option-text">"每年纪念日，我都带你去新地方看星星"</div>
+                    <div class="option-desc">（TA说："我想和你收集世界上所有的星光，存进我们的记忆银行"）</div>
+                </div>
+                <div class="option" onclick="selectOption(this, 5)" data-score="84">
+                    <div class="option-text">"你不想生孩子，我们就养两只猫"</div>
+                    <div class="option-desc">（TA说："我不需要血缘来证明爱，只需要你每天笑着回家"）</div>
+                </div>
+                <div class="option" onclick="selectOption(this, 5)" data-score="92">
+                    <div class="option-text">"你工作太累，我学会做饭等你回家"</div>
+                    <div class="option-desc">（TA说："你的疲惫，我想第一个看见；你的笑容，我想第一个点亮"）</div>
+                </div>
+                <div class="option" onclick="selectOption(this, 5)" data-score="88">
+                    <div class="option-text">"你害怕变老，我们就一起变老，我永远觉得你好看"</div>
+                    <div class="option-desc">（TA说："时间会带走青春，但带不走我眼中的你"）</div>
+                </div>
+            </div>
+            
+            <div class="nav-buttons">
+                <button class="btn" onclick="prevPage()">上一题</button>
+                <button class="btn" onclick="nextPage()" disabled id="nextBtn6">下一题</button>
+            </div>
+        </div>
+
+        <div class="page" id="page7">
+            <div class="progress-bar">
+                <div class="progress" id="progress7"></div>
+            </div>
+            <div class="question">你幻想中的TA，在你们有分歧时，如何让生活更和谐？</div>
+            
+            <div class="options">
+                <div class="option" onclick="selectOption(this, 6)" data-score="86">
+                    <div class="option-text">冷静讨论，找出双赢解决方案</div>
+                    <div class="option-desc">（TA说："我们的关系比谁对谁错更重要"）</div>
+                </div>
+                <div class="option" onclick="selectOption(this, 6)" data-score="90">
+                    <div class="option-text">用幽默化解紧张，让你忍不住笑出来</div>
+                    <div class="option-desc">（TA的玩笑像糖，中和生活的苦）</div>
+                </div>
+                <div class="option" onclick="selectOption(this, 6)" data-score="83">
+                    <div class="option-text">主动妥协，但事后温柔解释自己的观点</div>
+                    <div class="option-desc">（TA的让步不是软弱，是爱的选择）</div>
+                </div>
+                <div class="option" onclick="selectOption(this, 6)" data-score="87">
+                    <div class="option-text">创造"冷静空间"，等情绪平复再沟通</div>
+                    <div class="option-desc">（TA的耐心像港湾，让风暴过去）</div>
+                </div>
+            </div>
+            
+            <div class="nav-buttons">
+                <button class="btn" onclick="prevPage()">上一题</button>
+                <button class="btn" onclick="nextPage()" id="nextBtn7">提交答案</button>
+            </div>
+            
+            <div class="payment-instruction">
+                🏡 <em>即将解锁：TA会让你相信，"我们的家不在于多大，而在于装满了多少笑声"...</em>
+            </div>
+        </div>
+
+        <!-- 页面8：支付引导页 -->
+        <div class="page" id="page8">
+            <div style="text-align: center;">
+                <h2><span class="home-animation">🏡</span> 解锁完整生活报告</h2>
+                
+                <div class="payment-instruction">
+                    请选择支付方式并扫码支付0.88元
+                </div>
+                
+                <div class="payment-section">
+                    <div class="payment-options" id="paymentOptions">
+                        <button class="btn btn-payment" onclick="selectPayment('wechat')">
+                            💚 微信支付
+                        </button>
+                        <button class="btn btn-payment alipay" onclick="selectPayment('alipay')">
+                            💙 支付宝支付
+                        </button>
+                    </div>
+                    
+                    <!-- 微信支付选项 -->
+                    <div class="payment-option" id="wechat-payment">
+                        <div class="payment-platform">微信支付</div>
+                        <div class="qr-code">
+                            <img src="wechat_qr.jpg" alt="微信收款码">
+                            <div class="save-qr-hint">长按图片可保存到手机</div>
+                        </div>
+                        <div class="payment-amount">¥0.88</div>
+                        <p class="scan-hint">请使用微信扫描二维码完成支付</p>
+                        <p class="scan-hint" style="color:#ff9800;">提示：长按上方二维码可保存图片</p>
+                        <button class="btn" onclick="goBackToPaymentOptions()">选择其他支付方式</button>
+                    </div>
+                    
+                    <!-- 支付宝支付选项 -->
+                    <div class="payment-option" id="alipay-payment">
+                        <div class="payment-platform">支付宝支付</div>
+                        <div class="qr-code">
+                            <img src="alipay_qr.jpg" alt="支付宝收款码">
+                            <div class="save-qr-hint">长按图片可保存到手机</div>
+                        </div>
+                        <div class="payment-amount">¥0.88</div>
+                        <p class="scan-hint">请使用支付宝扫描二维码完成支付</p>
+                        <p class="scan-hint" style="color:#ff9800;">提示：长按上方二维码可保存图片</p>
+                        <button class="btn" onclick="goBackToPaymentOptions()">选择其他支付方式</button>
+                    </div>
+                </div>
+                
+                <div class="payment-instruction" id="countdownText" style="display: none;">
+                    支付完成后，请等待<span id="timer">12</span>秒自动解锁...
+                </div>
+                
+                <button class="btn" id="reportBtn" style="display: none;" onclick="nextPage()">查看完整生活报告</button>
+                
+                <div class="bottom-text">
+                    <span class="home-animation">🌟</span> 完成6期完整体验，可获得专属心动档案永久保存资格
+                </div>
+            </div>
+        </div>
+
+        <!-- 页面9：结果页 -->
+        <div class="page" id="page9">
+            <div class="result-section">
+                <div class="score-display">
+                    <h2>理想生活幻想值</h2>
+                    <div class="score-value" id="finalScore">86</div>
+                </div>
+            </div>
+            
+            <div class="hook-text">
+                <strong>TA会让你相信："我们的家不在于多大，而在于装满了多少笑声"<br>
+                心动档案 · 第4维度已解锁</strong>
+            </div>
+            
+            <div class="result-section">
+                <div class="user-choices" id="userChoices">
+                    <h3>你的理想生活选择回顾</h3>
+                    <!-- 用户选择记录将通过JavaScript动态添加 -->
+                </div>
+            </div>
+            
+            <div class="action-buttons">
+                <!-- 【主推按钮】探索完整6期体验 · 仅需1.99元 -->
+                <button class="btn-main-premium" onclick="upgradeToFullPackage()">
+                    探索完整6期体验 · 仅需1.99元
+                    <span class="premium-subtitle">立省3.29元 · 单期低至0.33元</span>
+                </button>
+                
+                <!-- 【次要按钮】继续单期体验 (0.88元/期) -->
+                <button class="btn" onclick="goToNextEpisode()">继续单期体验 (0.88元/期)</button>
+                
+                <!-- 保存我的生活结果 - 突出显示 -->
+                <button class="btn" style="background: linear-gradient(45deg, #e65100, #ff9800);" onclick="saveResult()">
+                    💾 保存我的生活结果
+                </button>
+                
+                <!-- 免费再来一遍 -->
+                <button class="btn btn-free" id="freeRetryBtn" onclick="freeRetry()">免费再来一遍</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 隐藏的卡片容器，用于生成保存图片 -->
+    <div id="hiddenCardContainer">
+        <div class="save-result-card" id="hiddenCard">
+            <div class="save-header">
+                <div class="save-title">你的理想生活幻想值是多少？</div>
+                <div class="save-subtitle">6期心动档案 · 为渴望被爱的你定制</div>
+            </div>
+            
+            <div class="save-score-section">
+                <div class="save-score">86</div>
+                <div class="save-score-title">你的理想生活幻想值</div>
+                <div class="save-score-description">TA会让你相信："我们的家不在于多大，而在于装满了多少笑声"</div>
+            </div>
+            
+            <div class="save-choices-section">
+                <div class="save-section-title">你的选择回顾</div>
+                <div id="hiddenChoices"></div>
+            </div>
+            
+            <div class="save-divider"></div>
+            
+            <div class="save-footer-section">
+                <div class="save-footer-title">心动档案 · 第4维度已解锁</div>
+                <div class="save-footer-subtitle">探索更多心动档案 · 完整6期体验入口</div>
+            </div>
+            
+            <div class="save-watermark">理想生活幻想值测试 · 专属结果</div>
+        </div>
+    </div>
+
+    <script>
+        // 页面导航逻辑
+        let currentPage = 1;
+        const totalPages = 9;
+        const userAnswers = {};
+        const userScores = {};
+        let countdownInterval = null;
+        let freeRetryUsed = false;
+        let isFreeRetry = false;
+        
+        // 初始化页面显示
+        function initPages() {
+            // 隐藏所有页面
+            for (let i = 1; i <= totalPages; i++) {
+                const page = document.getElementById('page' + i);
+                if (page) {
+                    page.classList.remove('active');
+                }
+            }
+            // 显示当前页面
+            const currentPageElement = document.getElementById('page' + currentPage);
+            if (currentPageElement) {
+                currentPageElement.classList.add('active');
+            }
+            
+            // 页面置顶
+            window.scrollTo(0, 0);
+            
+            // 更新进度条
+            updateProgressBar();
+            
+            // 特殊处理结果页
+            if (currentPage === 9) {
+                displayUserChoices();
+                updateFreeRetryButton();
+                calculateAndDisplayScore();
+            }
+        }
+        
+        // 更新进度条
+        function updateProgressBar() {
+            if (currentPage >= 2 && currentPage <= 7) {
+                const progressPercentage = ((currentPage - 1) / 6) * 100;
+                const progressElement = document.getElementById('progress' + currentPage);
+                if (progressElement) {
+                    progressElement.style.width = progressPercentage + '%';
+                }
+            }
+        }
+        
+        function nextPage() {
+            // 特殊处理：如果是免费重玩并且到达第7题，直接跳到结果页
+            if (currentPage === 7 && isFreeRetry) {
+                calculateAndDisplayScore();
+                currentPage = 9;
+                initPages();
+                return;
+            }
+            
+            // 如果是第7页提交答案，计算分数
+            if (currentPage === 7) {
+                calculateAndDisplayScore();
+            }
+            
+            if (currentPage < totalPages) {
+                currentPage++;
+                initPages();
+            }
+        }
+        
+        function prevPage() {
+            if (currentPage > 1) {
+                currentPage--;
+                initPages();
+            }
+        }
+        
+        // 选项选择逻辑
+        function selectOption(element, questionNum) {
+            // 移除同问题的其他选项的选中状态
+            const parent = element.parentElement;
+            const options = parent.querySelectorAll('.option');
+            options.forEach(opt => opt.classList.remove('selected'));
+            
+            // 选中当前选项
+            element.classList.add('selected');
+            
+            // 记录用户答案
+            const optionText = element.querySelector('.option-text').textContent.trim();
+            const optionDesc = element.querySelector('.option-desc').textContent.trim();
+            const score = parseInt(element.getAttribute('data-score'));
+            
+            userAnswers[questionNum] = {
+                text: optionText,
+                desc: optionDesc
+            };
+            
+            userScores[questionNum] = score;
+            
+            // 启用下一题按钮
+            const nextBtn = document.getElementById('nextBtn' + currentPage);
+            if (nextBtn) {
+                nextBtn.disabled = false;
+            }
+        }
+        
+        // 计算并显示分数
+        function calculateAndDisplayScore() {
+            let totalScore = 0;
+            let answeredQuestions = 0;
+            
+            // 计算总分
+            for (let i = 1; i <= 6; i++) {
+                if (userScores[i]) {
+                    totalScore += userScores[i];
+                    answeredQuestions++;
+                }
+            }
+            
+            // 如果用户回答了所有问题，计算平均分
+            if (answeredQuestions === 6) {
+                const averageScore = Math.round(totalScore / 6);
+                document.getElementById('finalScore').textContent = averageScore;
+                
+                // 更新隐藏卡片中的分数
+                document.querySelector('.save-score').textContent = averageScore;
+            } else {
+                // 如果用户没有回答所有问题，使用默认分数
+                document.getElementById('finalScore').textContent = 86;
+                document.querySelector('.save-score').textContent = 86;
+            }
+        }
+        
+        // 支付方式选择
+        function selectPayment(type) {
+            // 隐藏所有支付选项
+            document.getElementById('paymentOptions').style.display = 'none';
+            document.getElementById('wechat-payment').classList.remove('active');
+            document.getElementById('alipay-payment').classList.remove('active');
+            
+            // 显示选中的支付方式
+            if (type === 'wechat') {
+                document.getElementById('wechat-payment').classList.add('active');
+            } else if (type === 'alipay') {
+                document.getElementById('alipay-payment').classList.add('active');
+            }
+            
+            // 开始倒计时
+            startCountdown();
+        }
+        
+        // 返回支付方式选择
+        function goBackToPaymentOptions() {
+            // 显示支付选项
+            document.getElementById('paymentOptions').style.display = 'flex';
+            
+            // 隐藏所有支付方式
+            document.getElementById('wechat-payment').classList.remove('active');
+            document.getElementById('alipay-payment').classList.remove('active');
+            
+            // 清除倒计时
+            if (countdownInterval) {
+                clearInterval(countdownInterval);
+                countdownInterval = null;
+            }
+            
+            // 隐藏报告按钮
+            document.getElementById('reportBtn').style.display = 'none';
+        }
+        
+        // 支付页倒计时逻辑
+        function startCountdown() {
+            let seconds = 12;
+            const reportBtn = document.getElementById('reportBtn');
+            
+            // 清除之前的倒计时
+            if (countdownInterval) {
+                clearInterval(countdownInterval);
+            }
+            
+            countdownInterval = setInterval(() => {
+                seconds--;
+                
+                if (seconds <= 0) {
+                    clearInterval(countdownInterval);
+                    if (reportBtn) {
+                        reportBtn.style.display = 'block';
+                    }
+                }
+            }, 1000);
+        }
+        
+        // 显示用户选择记录
+        function displayUserChoices() {
+            const choicesContainer = document.getElementById('userChoices');
+            if (!choicesContainer) return;
+            
+            // 清除之前的内容，但保留标题
+            const title = choicesContainer.querySelector('h3');
+            choicesContainer.innerHTML = '';
+            if (title) choicesContainer.appendChild(title);
+            
+            const questions = [
+                "你幻想中的TA，描述的最理想周末是？",
+                "你幻想中的TA，对未来家的描述是？",
+                "你幻想中的TA，和你一起做饭时，会？",
+                "你幻想中的TA，最让你心动的生活细节是？",
+                "你幻想中的TA，关于未来的承诺是？",
+                "你幻想中的TA，在你们有分歧时，如何让生活更和谐？"
+            ];
+            
+            questions.forEach((question, index) => {
+                const questionNum = index + 1;
+                if (userAnswers[questionNum]) {
+                    const choiceItem = document.createElement('div');
+                    choiceItem.className = 'choice-item';
+                    choiceItem.innerHTML = `
+                        <div class="choice-question">第${questionNum}题：${question}</div>
+                        <div class="choice-answer">${userAnswers[questionNum].text}</div>
+                        <div class="choice-desc">${userAnswers[questionNum].desc}</div>
+                    `;
+                    choicesContainer.appendChild(choiceItem);
+                }
+            });
+        }
+        
+        // 跳转到下一期（第五期）- 更新为跳转到指定链接
+        function goToNextEpisode() {
+            window.location.href = 'https://lin32-hash.github.io/body-connection/';
+        }
+        
+        // 升级到完整6期套餐 - 更新为跳转到完整系列链接
+        function upgradeToFullPackage() {
+            window.location.href = 'https://lin32-hash.github.io/full-series/';
+        }
+        
+        // 免费再来一遍功能
+        function freeRetry() {
+            // 标记免费重玩已使用
+            freeRetryUsed = true;
+            isFreeRetry = true;
+            
+            // 重置用户答案
+            for (let i = 1; i <= 6; i++) {
+                delete userAnswers[i];
+                delete userScores[i];
+            }
+            
+            // 重置到第一题
+            currentPage = 1;
+            initPages();
+            
+            // 更新免费重玩按钮状态
+            updateFreeRetryButton();
+        }
+        
+        // 更新免费重玩按钮状态
+        function updateFreeRetryButton() {
+            const freeRetryBtn = document.getElementById('freeRetryBtn');
+            if (freeRetryBtn) {
+                if (freeRetryUsed) {
+                    freeRetryBtn.disabled = true;
+                    freeRetryBtn.textContent = '免费再来一遍 (已使用)';
+                } else {
+                    freeRetryBtn.disabled = false;
+                    freeRetryBtn.textContent = '免费再来一遍';
+                }
+            }
+        }
+        
+        // 保存结果功能
+        function saveResult() {
+            // 更新隐藏卡片中的选择回顾
+            const hiddenChoices = document.getElementById('hiddenChoices');
+            hiddenChoices.innerHTML = '';
+            
+            const questions = [
+                "你幻想中的TA，描述的最理想周末是？",
+                "你幻想中的TA，对未来家的描述是？",
+                "你幻想中的TA，和你一起做饭时，会？",
+                "你幻想中的TA，最让你心动的生活细节是？",
+                "你幻想中的TA，关于未来的承诺是？",
+                "你幻想中的TA，在你们有分歧时，如何让生活更和谐？"
+            ];
+            
+            let hasChoices = false;
+            
+            questions.forEach((question, index) => {
+                const questionNum = index + 1;
+                if (userAnswers[questionNum]) {
+                    hasChoices = true;
+                    const choiceItem = document.createElement('div');
+                    choiceItem.className = 'save-choice-item';
+                    choiceItem.innerHTML = `
+                        <div class="save-choice-question">${question}</div>
+                        <div class="save-choice-answer">${userAnswers[questionNum].text}</div>
+                        <div class="save-choice-desc">${userAnswers[questionNum].desc}</div>
+                    `;
+                    hiddenChoices.appendChild(choiceItem);
+                }
+            });
+            
+            // 如果没有选择记录，添加提示
+            if (!hasChoices) {
+                hiddenChoices.innerHTML = '<div style="color: #888; font-size: 14px; margin-top: 10px; text-align: center;">暂无选择记录</div>';
+            }
+            
+            const hiddenCard = document.getElementById('hiddenCard');
+            
+            // 显示保存提示
+            alert('正在生成高清图片，请稍候...');
+            
+            // 关键修复：确保卡片完全渲染后再截图
+            setTimeout(() => {
+                // 使用html2canvas生成图片，提高分辨率确保高清
+                html2canvas(hiddenCard, {
+                    backgroundColor: null,
+                    scale: 3, // 提高分辨率确保图片清晰
+                    useCORS: true,
+                    allowTaint: false,
+                    logging: false,
+                    width: hiddenCard.offsetWidth,
+                    height: hiddenCard.scrollHeight,
+                    scrollY: 0 // 确保从顶部开始截图
+                }).then(canvas => {
+                    // 将canvas转换为图片
+                    const imgData = canvas.toDataURL('image/png', 1.0);
+                    
+                    // 创建下载链接
+                    const link = document.createElement('a');
+                    link.download = '理想生活幻想值卡片.png';
+                    link.href = imgData;
+                    
+                    // 触发下载
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                    
+                    // 显示成功提示和分享指引
+                    alert('你的理想生活结果已保存为高清图片！\n\n💡 保存后，你可以：\n• 在相册中找到图片\n• 长按图片分享到微信朋友圈\n• 发送给朋友或分享到微博');
+                }).catch(err => {
+                    console.error('保存失败:', err);
+                    alert('保存失败，请稍后重试或刷新页面');
+                });
+            }, 500); // 增加延迟确保DOM完全渲染
+        }
+        
+        // 初始化页面
+        document.addEventListener('DOMContentLoaded', function() {
+            initPages();
+        });
+    </script>
+</body>
+</html>
